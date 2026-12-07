@@ -7,5 +7,8 @@ dependencies:
   http:
     url: github.com/toitlang/pkg-http
     version: ^2.16.0
+  tls13:
+    url: github.com/close2/toit-tls13
+    version: ^0.1.1
 environment:
   sdk: ^2.0.0

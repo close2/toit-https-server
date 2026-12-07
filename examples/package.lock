@@ -1,0 +1,18 @@
+sdk: ^2.0.0
+prefixes:
+  http: github.com/toitlang/pkg-http-2
+  https-server: toit-https-server
+packages:
+  github.com/close2/toit-tls13-0:
+    hash: cef88a52e6df4da5785276b69b7690fd9e6afc26
+    url: github.com/close2/toit-tls13
+    version: 0.1.1
+  github.com/toitlang/pkg-http-2:
+    hash: 4ae82b7e95ac25267a6f4ddca6ecb8b1693dbdd2
+    url: github.com/toitlang/pkg-http
+    version: 2.16.0
+  toit-https-server:
+    path: ..
+    prefixes:
+      http: github.com/toitlang/pkg-http-2
+      tls13: github.com/close2/toit-tls13-0

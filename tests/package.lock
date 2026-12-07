@@ -3,11 +3,12 @@ prefixes:
   host: github.com/toitlang/pkg-host-1
   http: github.com/toitlang/pkg-http-2
   https-server: toit-https-server
+  tls13: github.com/close2/toit-tls13-0
 packages:
   github.com/close2/toit-tls13-0:
-    hash: 27931c36fa8a53f12f5aeb0febf8da1722810aed
+    hash: cef88a52e6df4da5785276b69b7690fd9e6afc26
     url: github.com/close2/toit-tls13
-    version: 0.1.0
+    version: 0.1.1
   github.com/toitlang/pkg-host-1:
     hash: b78cdacd971ad50ecb1d82844b32a5f27402038e
     url: github.com/toitlang/pkg-host
