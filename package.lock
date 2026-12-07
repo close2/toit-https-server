@@ -4,9 +4,9 @@ prefixes:
   tls13: github.com/close2/toit-tls13-0
 packages:
   github.com/close2/toit-tls13-0:
-    hash: cef88a52e6df4da5785276b69b7690fd9e6afc26
+    hash: 6e5197dc574c41f765c48f090987e99ed154787e
     url: github.com/close2/toit-tls13
-    version: 0.1.1
+    version: 0.2.0
   github.com/toitlang/pkg-http-2:
     hash: 4ae82b7e95ac25267a6f4ddca6ecb8b1693dbdd2
     url: github.com/toitlang/pkg-http
