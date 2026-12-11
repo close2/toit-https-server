@@ -449,6 +449,7 @@ class Server:
       --record-size-limit/int=tls13.ServerConfig.DEFAULT-RECORD-SIZE-LIMIT
       --ephemeral-key-ttl/Duration?=null
       --max-concurrent-handshakes/int=1
+      --max-pending-handshakes/int=tls13.ServerConfig.DEFAULT-MAX-PENDING-HANDSHAKES
       --require-close-notify/bool=true
       --ticket-key/ByteArray?=null
       --logger/log.Logger=log.default:
@@ -466,6 +467,7 @@ class Server:
         --record-size-limit=record-size-limit
         --ephemeral-key-ttl=ephemeral-key-ttl
         --max-concurrent-handshakes=max-concurrent-handshakes
+        --max-pending-handshakes=max-pending-handshakes
         --require-close-notify=require-close-notify
         --ticket-key=ticket-key
     return Server

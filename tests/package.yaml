@@ -9,6 +9,6 @@ dependencies:
     version: ^2.16.0
   tls13:
     url: github.com/close2/toit-tls13
-    version: ^0.2.0
+    version: ^0.3.0
 environment:
   sdk: ^2.0.0

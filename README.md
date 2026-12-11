@@ -39,6 +39,6 @@ main:
     writer.close
 ```
 
-`Server.from-pem` forwards the `tls13.ServerConfig` options (`--cipher-suites`, `--alpn-protocols`, `--handshake-timeout`, `--enable-resumption`, `--ticket-lifetime`, `--record-size-limit`, `--ephemeral-key-ttl`, `--max-concurrent-handshakes`, `--require-close-notify`, `--ticket-key`). Alternatively, pass either `--certificate` or a complete `--tls-config` (not both) to the main constructor.
+`Server.from-pem` forwards the `tls13.ServerConfig` options (`--cipher-suites`, `--alpn-protocols`, `--handshake-timeout`, `--enable-resumption`, `--ticket-lifetime`, `--record-size-limit`, `--ephemeral-key-ttl`, `--max-concurrent-handshakes`, `--max-pending-handshakes`, `--require-close-notify`, `--ticket-key`). Alternatively, pass either `--certificate` or a complete `--tls-config` (not both) to the main constructor.
 
 A `Server` listens once: calling `listen` while it is listening or after `close` throws.
