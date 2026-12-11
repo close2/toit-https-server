@@ -5,7 +5,6 @@
 import encoding.json
 import http
 import https-server
-import io
 import net
 import net.wifi
 import system
@@ -13,7 +12,6 @@ import system
 AP-SSID ::= "toit-tls13-example"
 AP-PASSWORD ::= "change-me-123456"
 MAX-ECHO-BODY-BYTES ::= 65_536
-BODY-READ-TIMEOUT ::= Duration --s=10
 
 CERT-PEM ::= """
 -----BEGIN CERTIFICATE-----
@@ -54,22 +52,21 @@ main:
         writer.headers.set "Content-Type" "application/json"
         writer.out.write (json.encode format-stats)
       else if path == "/echo" and request.method == http.POST:
-        echoed := io.Buffer
-        total := 0
-        too-large := false
-        with-timeout BODY-READ-TIMEOUT:
-          while chunk := request.body.read:
-            total += chunk.size
-            if total > MAX-ECHO-BODY-BYTES:
-              too-large = true
-              break
-            echoed.write chunk
-        if too-large:
+        content-length := request.content-length
+        if not content-length:
           writer.headers.set "Connection" "close"
-          writer.write-headers 413 --message="Payload Too Large"
+          writer.write-headers http.STATUS-LENGTH-REQUIRED
+        else if content-length > MAX-ECHO-BODY-BYTES:
+          writer.headers.set "Connection" "close"
+          writer.write-headers http.STATUS-PAYLOAD-TOO-LARGE
         else:
+          // Stream the body back chunk by chunk: memory use is bounded by one
+          // TLS record instead of the body size. A stalled upload is cut off
+          // by the server's idle timeout.
           writer.headers.set "Content-Type" "application/octet-stream"
-          writer.out.write echoed.bytes
+          writer.headers.set "Content-Length" "$content-length"
+          while chunk := request.body.read:
+            writer.out.write chunk
       else:
         writer.headers.set "Content-Type" "text/html; charset=utf-8"
         writer.out.write "<!doctype html><html><body><h1>toit-tls13 OK</h1></body></html>\n"
