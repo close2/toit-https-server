@@ -155,10 +155,16 @@ class HttpsConnectionSocket_ extends Object with io.CloseableInMixin io.Closeabl
     idle-timeout_ = null
 
   rearm-header-budget_ -> none:
-    head-bytes_ = 0
-    raw-bytes_ = 0
+    // The start of a pipelined request may have arrived together with the
+    // previous one. If the rest of its head is still missing, then the buffered
+    // bytes are part of the head. Otherwise the numbers aren't used.
+    buffered := in.buffered-size
+    head-bytes_ = buffered
+    raw-bytes_ = buffered
     head-ended_ = false
     tail_ = 0
+    for i := max 0 (buffered - 3); i < buffered; i++:
+      tail_ = (tail_ << 8) | (in.peek-byte i)
 
   register-task_ -> none:
     // Only the first I/O registers, so that a WebSocket used from another
